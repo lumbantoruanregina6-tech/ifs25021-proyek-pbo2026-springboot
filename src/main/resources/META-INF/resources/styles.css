@@ -1,0 +1,33 @@
+body{background:#f3f8fb;color:#12355b}
+vaadin-button.utama{background:#0f7c8a;color:#fff;font-weight:600}
+.panduan{width:100%;box-sizing:border-box;padding:24px;border-radius:20px;color:#fff;background:#12355b}
+.panduan h2{color:#fff;margin:0 0 8px}
+.panduan ol{margin:0;padding-left:20px;line-height:1.9}
+.panduan a{color:#ffd166;font-weight:700}
+.kartu-baris{width:100%;flex-wrap:wrap}
+.kartu{flex:1;min-width:160px;padding:16px;background:#fff;border-radius:14px;border-top:5px solid #1b9aaa}
+.kartu h3{margin:0;font-size:2rem}
+.status{padding:4px 10px;border-radius:12px;background:#fff0c2;color:#12355b;font-size:.85rem}
+.status.SELESAI,.status.DIAMBIL{background:#cdeedc}
+vaadin-grid{border-radius:12px}
+.auth{max-width:400px;margin:40px auto;padding:32px;background:#fff;border-radius:20px;border-top:10px solid #1b9aaa;box-shadow:0 12px 32px #12355b22}
+.auth vaadin-text-field,.auth vaadin-password-field,.auth vaadin-button{width:100%}
+.kartu-baris{box-sizing:border-box}
+.kartu-baris>.kartu{flex:1 1 160px;width:auto;box-sizing:border-box}
+.laundry::part(drawer){background:#0b4560}
+.menu{height:100%;align-items:stretch}
+.menu h3{color:#fff}
+.menu a{color:#fff;text-decoration:none;padding:12px 16px;border-radius:12px}
+.menu a:hover,.menu a[highlight]{background:#ffffff2e}
+.menu vaadin-button{margin-top:auto}
+.laundry::part(drawer){background:linear-gradient(170deg,#0e5875,#08304a)}
+.panduan{background:linear-gradient(120deg,#0e7490,#12355b)}
+.kartu{box-shadow:0 8px 24px #12355b1a}
+.menu{background:#0b4560;min-height:100%;box-sizing:border-box;padding:16px}
+.menu a{display:block}
+.menu vaadin-button{background:#fff;color:#0b4560}
+.status.DITERIMA{background:#e5e7eb}
+.status.DICUCI{background:#dbeafe}
+.status.DISETRIKA{background:#ffedd5}
+.status.SELESAI{background:#ede9fe}
+.status.DIAMBIL{background:#dcfce7}

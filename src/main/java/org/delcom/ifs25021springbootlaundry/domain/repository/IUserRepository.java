@@ -1,0 +1,8 @@
+package org.delcom.ifs25021springbootlaundry.domain.repository;
+
+import org.delcom.ifs25021springbootlaundry.domain.entity.User;
+import java.util.Optional;
+
+public interface IUserRepository extends IRepository<User, Long> {
+    Optional<User> findByUsername(String username);
+}

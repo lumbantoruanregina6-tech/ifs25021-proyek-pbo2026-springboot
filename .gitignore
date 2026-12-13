@@ -1,0 +1,15 @@
+target/
+.env
+.idea/
+*.iml
+uploads/
+node_modules/
+.vaadin/
+src/main/frontend/generated/
+package.json
+package-lock.json
+vite.config.ts
+vite.generated.ts
+tsconfig.json
+types.d.ts
+.github/modernize/
