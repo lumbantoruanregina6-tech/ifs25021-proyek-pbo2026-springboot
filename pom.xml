@@ -1,7 +1,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0">
  <modelVersion>4.0.0</modelVersion>
  <parent><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-parent</artifactId><version>4.1.2</version></parent>
- <groupId>org.delcom</groupId><artifactId>ifs25021-proyek-pbo2026-springboot-laundry</artifactId><version>1.0.0</version>
+ <groupId>org.delcom</groupId><artifactId>ifs25021-proyek-pbo2026-springboot-laundry</artifactId><version>1.0.0-SNAPSHOT</version>
  <properties><java.version>25</java.version><vaadin.version>25.3.4</vaadin.version></properties>
  <dependencyManagement><dependencies>
   <dependency><groupId>com.vaadin</groupId><artifactId>vaadin-bom</artifactId><version>${vaadin.version}</version><type>pom</type><scope>import</scope></dependency>
