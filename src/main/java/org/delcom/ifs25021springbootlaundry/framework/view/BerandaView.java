@@ -26,7 +26,7 @@ public class BerandaView extends VerticalLayout implements BeforeEnterObserver {
         }
         var data = user.role() == Role.ADMIN ? pesanan.semua(user) : pesanan.milik(user);
         H1 judulHalaman = new H1("Dashboard");
-        judulHalaman.getStyle().set("font-size", "var(--lumo-font-size-xxl)");
+        judulHalaman.addClassName("judul-halaman");
         Div sambutan = new Div(judulHalaman, new Paragraph("Halo, " + user.fullName()),
                         new RouterLink("Buat atau lihat pesanan →", PesananView.class));
         sambutan.addClassName("panduan");
@@ -46,17 +46,13 @@ public class BerandaView extends VerticalLayout implements BeforeEnterObserver {
         grid.setItems(data.stream().sorted(Comparator.comparing(Pesanan::createdAt).reversed()).limit(5).toList());
         grid.setAllRowsVisible(true);
         H2 terbaru = new H2("Pesanan terbaru");
-        terbaru.getStyle().set("font-size", "var(--lumo-font-size-xl)");
+        terbaru.addClassName("subjudul");
         add(sambutan, kartu, terbaru, grid);
     }
 
     private Div kartu(String judul, long nilai) {
         Span angka = new Span(String.valueOf(nilai));
         angka.addClassName("angka");
-        angka.getStyle()
-            .set("display", "block")
-            .set("font-size", "var(--lumo-font-size-xl)")
-            .set("font-weight", "600");
         Div k = new Div(new Span(judul), angka);
         k.addClassName("kartu");
         return k;

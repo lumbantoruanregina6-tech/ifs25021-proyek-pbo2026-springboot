@@ -36,10 +36,6 @@ public class LaporanView extends VerticalLayout implements BeforeEnterObserver {
     private Div kartu(String judul, String nilai) {
         Span angka = new Span(nilai);
         angka.addClassName("angka");
-        angka.getStyle()
-            .set("display", "block")
-            .set("font-size", "var(--lumo-font-size-xl)")
-            .set("font-weight", "600");
         Div k = new Div(new Span(judul), angka);
         k.addClassName("kartu");
         return k;

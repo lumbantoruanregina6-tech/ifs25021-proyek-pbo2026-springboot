@@ -6,7 +6,9 @@ vaadin-button.utama{background:#0f7c8a;color:#fff;font-weight:600}
 .panduan a{color:#ffd166;font-weight:700}
 .kartu-baris{width:100%;flex-wrap:wrap}
 .kartu{flex:1;min-width:160px;padding:16px;background:#fff;border-radius:14px;border-top:5px solid #1b9aaa}
-.kartu .angka{margin:0;font-size:2rem!important}
+.judul-halaman{font-size:var(--lumo-font-size-xxl)}
+.subjudul{font-size:var(--lumo-font-size-xl)}
+.kartu .angka{display:block;margin:0;font-size:2rem;font-weight:600}
 .status{padding:4px 10px;border-radius:12px;background:#fff0c2;color:#12355b;font-size:.85rem}
 .status.SELESAI,.status.DIAMBIL{background:#cdeedc}
 vaadin-grid{border-radius:12px}
