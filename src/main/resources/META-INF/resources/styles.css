@@ -33,3 +33,4 @@ vaadin-grid{border-radius:12px}
 .status.DISETRIKA{background:#ffedd5}
 .status.SELESAI{background:#ede9fe}
 .status.DIAMBIL{background:#dcfce7}
+vaadin-connection-indicator{display:none !important}

@@ -10,15 +10,19 @@ import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
+import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.router.RouterLink;
 import org.delcom.ifs25021springbootlaundry.domain.exception.DomainException;
 import org.delcom.ifs25021springbootlaundry.framework.auth.AuthSession;
 import org.delcom.ifs25021springbootlaundry.usecase.AuthUseCase;
 
+@PageTitle("Daftar Akun | LAVANDER")
 @Route("register")
 public class RegisterView extends VerticalLayout implements BeforeEnterObserver {
     public RegisterView(AuthUseCase auth) {
+        getElement().setAttribute("role", "main");   // landmark main
+
         TextField username = new TextField("Username");
         TextField nama = new TextField("Nama lengkap");
         PasswordField password = new PasswordField("Password (min. 8 karakter)");
@@ -34,7 +38,8 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
         tombol.addClickShortcut(Key.ENTER);
         tombol.setId("register-submit");
         tombol.addClassName("utama");
-        add(new H1("Daftar Akun"), username, nama, password, tombol, new RouterLink("Sudah punya akun? Login", LoginView.class));
+        add(new H1("Daftar Akun"), username, nama, password, tombol,
+            new RouterLink("Sudah punya akun? Login", LoginView.class));
         setAlignItems(Alignment.CENTER);
         addClassName("auth");
     }
