@@ -58,9 +58,18 @@ public class AppConfig {
                                   @Value("${ROOT_PASSWORD}") String password) {
         return args -> {
             new SchemaInitializer(db).init();
+
             if (users.findByUsername(username).isEmpty()) {
                 users.save(new User(null, username, PasswordHasher.hash(password), "Administrator", Role.ADMIN));
+            } else {
+                // Akun root sudah ada: samakan password dan role-nya dengan .env
+                db.sql("UPDATE users SET password = :p, role = :r WHERE username = :u")
+                  .param("p", PasswordHasher.hash(password))
+                  .param("r", Role.ADMIN.name())
+                  .param("u", username)
+                  .update();
             }
+
             if (layanan.findAll().isEmpty()) {
                 layanan.save(new LaundryKiloan(null, "Cuci Kiloan Reguler", 7000));
                 layanan.save(new LaundrySatuan(null, "Cuci Satuan (Jas/Selimut)", 25000));
