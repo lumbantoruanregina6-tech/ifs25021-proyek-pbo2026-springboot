@@ -2,7 +2,7 @@ package org.delcom.ifs25021springbootlaundry.framework.view;
 
 import org.delcom.ifs25021springbootlaundry.framework.auth.AuthSession;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.upload.Upload;
@@ -49,7 +49,9 @@ public class ProfileView extends VerticalLayout implements BeforeEnterObserver {
             }
         });
 
-        add(new H2("Profil"), fotoArea, upload, nama, lama, baru, new Button("Simpan", e -> {
+        H1 judul = new H1("Profil");
+        judul.getStyle().set("font-size", "var(--lumo-font-size-xxl)");
+        add(judul, fotoArea, upload, nama, lama, baru, new Button("Simpan", e -> {
             try {
                 AuthSession.login(auth.ubahProfil(AuthSession.user(), nama.getValue(),
                     lama.getValue(), baru.getValue()));

@@ -13,7 +13,7 @@ import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.grid.Grid;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
@@ -60,7 +60,9 @@ public class HomeView extends VerticalLayout implements BeforeEnterObserver {
             return;
         }
         removeAll();
-        add(new H2("Katalog Layanan"), new Paragraph("Halo, " + user.fullName()),
+        H1 judul = new H1("Katalog Layanan");
+        judul.getStyle().set("font-size", "var(--lumo-font-size-xxl)");
+        add(judul, new Paragraph("Halo, " + user.fullName()),
             new HorizontalLayout(cari, filter), grid);
         if (user.role() == Role.ADMIN) {
             add(new Button("Tambah layanan", e -> form(null)));

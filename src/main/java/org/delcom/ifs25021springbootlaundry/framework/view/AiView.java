@@ -4,8 +4,8 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.H2;
-import com.vaadin.flow.component.html.H3;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -36,11 +36,20 @@ public class AiView extends VerticalLayout implements BeforeEnterObserver {
 
     public AiView(AiUseCase ai, PesananUseCase pesanan) {
         this.ai = ai;
+        getElement().setAttribute("role", "main");
         panelAdmin = buatPanelAdmin(pesanan);
         panelUser = buatPanelUser(pesanan);
         panelAdmin.setVisible(false);
         panelUser.setVisible(false);
-        add(new H2("AI Assistant"), panelAdmin, panelUser);
+        var judul = new H1("AI Assistant");
+        judul.getStyle().set("font-size", "var(--lumo-font-size-xxl)");
+        add(judul, panelAdmin, panelUser);
+    }
+
+    private static H2 subjudul(String teks) {
+        var h = new H2(teks);
+        h.getStyle().set("font-size", "var(--lumo-font-size-xl)");
+        return h;
     }
 
     private VerticalLayout buatPanelAdmin(PesananUseCase pesanan) {
@@ -54,6 +63,7 @@ public class AiView extends VerticalLayout implements BeforeEnterObserver {
         var loading = new ProgressBar();
         loading.setIndeterminate(true);
         loading.setVisible(false);
+        loading.getElement().setAttribute("aria-label", "Sedang menganalisis");
 
         Grid<Saran> preview = new Grid<>();
         preview.addColumn(Saran::prioritas).setHeader("Prioritas").setAutoWidth(true);
@@ -114,8 +124,8 @@ public class AiView extends VerticalLayout implements BeforeEnterObserver {
         });
         var panel = new VerticalLayout(
             new Paragraph("Tulis prompt, pilih periode, lalu AI menganalisis data pesanan dan memberi 3 saran."),
-            prompt, periode, tombol, loading, new H3("Preview saran"), preview, terapkan,
-            new H3("Riwayat laporan tersimpan"), riwayat);
+            prompt, periode, tombol, loading, subjudul("Preview saran"), preview, terapkan,
+            subjudul("Riwayat laporan tersimpan"), riwayat);
         panel.setPadding(false);
         return panel;
     }
@@ -129,6 +139,7 @@ public class AiView extends VerticalLayout implements BeforeEnterObserver {
         var loading = new ProgressBar();
         loading.setIndeterminate(true);
         loading.setVisible(false);
+        loading.getElement().setAttribute("aria-label", "Menunggu jawaban AI");
         var jawaban = new TextArea("Jawaban");
         jawaban.setWidthFull();
         jawaban.setMinHeight("200px");

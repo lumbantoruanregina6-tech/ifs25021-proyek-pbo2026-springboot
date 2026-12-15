@@ -25,7 +25,9 @@ public class BerandaView extends VerticalLayout implements BeforeEnterObserver {
             return;
         }
         var data = user.role() == Role.ADMIN ? pesanan.semua(user) : pesanan.milik(user);
-        Div sambutan = new Div(new H2("Dashboard"), new Paragraph("Halo, " + user.fullName()),
+        H1 judulHalaman = new H1("Dashboard");
+        judulHalaman.getStyle().set("font-size", "var(--lumo-font-size-xxl)");
+        Div sambutan = new Div(judulHalaman, new Paragraph("Halo, " + user.fullName()),
                         new RouterLink("Buat atau lihat pesanan →", PesananView.class));
         sambutan.addClassName("panduan");
         HorizontalLayout kartu = new HorizontalLayout(
@@ -43,11 +45,19 @@ public class BerandaView extends VerticalLayout implements BeforeEnterObserver {
         grid.addComponentColumn(p -> Status.badge(p.status())).setHeader("Status").setAutoWidth(true);
         grid.setItems(data.stream().sorted(Comparator.comparing(Pesanan::createdAt).reversed()).limit(5).toList());
         grid.setAllRowsVisible(true);
-        add(sambutan, kartu, new H3("Pesanan terbaru"), grid);
+        H2 terbaru = new H2("Pesanan terbaru");
+        terbaru.getStyle().set("font-size", "var(--lumo-font-size-xl)");
+        add(sambutan, kartu, terbaru, grid);
     }
 
     private Div kartu(String judul, long nilai) {
-        Div k = new Div(new Span(judul), new H3(String.valueOf(nilai)));
+        Span angka = new Span(String.valueOf(nilai));
+        angka.addClassName("angka");
+        angka.getStyle()
+            .set("display", "block")
+            .set("font-size", "var(--lumo-font-size-xl)")
+            .set("font-weight", "600");
+        Div k = new Div(new Span(judul), angka);
         k.addClassName("kartu");
         return k;
     }

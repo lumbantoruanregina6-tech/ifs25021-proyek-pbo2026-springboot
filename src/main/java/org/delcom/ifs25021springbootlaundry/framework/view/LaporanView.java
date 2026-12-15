@@ -28,11 +28,19 @@ public class LaporanView extends VerticalLayout implements BeforeEnterObserver {
             kartu("Nilai pesanan", String.format("Rp %,.0f", data.stream().mapToDouble(Pesanan::total).sum())));
         baris.addClassName("kartu-baris");
         removeAll();
-        add(new H2("Laporan"), baris);
+        H1 judul = new H1("Laporan");
+        judul.getStyle().set("font-size", "var(--lumo-font-size-xxl)");
+        add(judul, baris);
     }
 
     private Div kartu(String judul, String nilai) {
-        Div k = new Div(new Span(judul), new H3(nilai));
+        Span angka = new Span(nilai);
+        angka.addClassName("angka");
+        angka.getStyle()
+            .set("display", "block")
+            .set("font-size", "var(--lumo-font-size-xl)")
+            .set("font-weight", "600");
+        Div k = new Div(new Span(judul), angka);
         k.addClassName("kartu");
         return k;
     }

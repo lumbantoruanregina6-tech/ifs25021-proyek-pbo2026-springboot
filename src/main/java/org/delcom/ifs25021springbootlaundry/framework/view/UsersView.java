@@ -1,7 +1,7 @@
 package org.delcom.ifs25021springbootlaundry.framework.view;
 
 import org.delcom.ifs25021springbootlaundry.framework.auth.AuthSession;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
@@ -12,7 +12,7 @@ import org.delcom.ifs25021springbootlaundry.domain.entity.User;
 import org.delcom.ifs25021springbootlaundry.usecase.AuthUseCase;
 import org.delcom.ifs25021springbootlaundry.usecase.PesananUseCase;
 import com.vaadin.flow.component.grid.Grid;
-import com.vaadin.flow.component.html.H3;
+import com.vaadin.flow.component.html.H2;
 
 @com.vaadin.flow.router.PageTitle("Pelanggan - LAVANDER")
 @Route(value = "users", layout = MainLayout.class)
@@ -35,7 +35,11 @@ public class UsersView extends VerticalLayout implements BeforeEnterObserver {
             if (e.getValue() != null && admin != null && admin.role() == Role.ADMIN)
                 riwayat.setItems(pesanan.milik(e.getValue()));
         });
-        add(new H2("Pelanggan"), new com.vaadin.flow.component.button.Button("Tambah pelanggan", e -> tambah()), users, new H3("Pesanan pengguna terpilih (hanya lihat)"), riwayat);
+        H1 judul = new H1("Pelanggan");
+        judul.getStyle().set("font-size", "var(--lumo-font-size-xxl)");
+        H2 subjudul = new H2("Pesanan pengguna terpilih (hanya lihat)");
+        subjudul.getStyle().set("font-size", "var(--lumo-font-size-xl)");
+        add(judul, new com.vaadin.flow.component.button.Button("Tambah pelanggan", e -> tambah()), users, subjudul, riwayat);
     }
 
     private void tambah() {
@@ -43,6 +47,7 @@ public class UsersView extends VerticalLayout implements BeforeEnterObserver {
         var nama = new com.vaadin.flow.component.textfield.TextField("Nama lengkap");
         var sandi = new com.vaadin.flow.component.textfield.PasswordField("Password awal (min. 8)");
         var d = new com.vaadin.flow.component.dialog.Dialog();
+        d.setHeaderTitle("Tambah pelanggan");
         d.add(new VerticalLayout(username, nama, sandi));
         d.getFooter().add(new com.vaadin.flow.component.button.Button("Simpan", e -> {
             try {

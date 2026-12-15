@@ -68,7 +68,9 @@ public class PesananView extends VerticalLayout implements BeforeEnterObserver {
         removeAll();
         HorizontalLayout saring = new HorizontalLayout(cari, status, tanggal);
         saring.addClassName("kartu-baris");
-        add(new H2("Pesanan"), buat, saring, grid);
+        H1 judul = new H1("Pesanan");
+        judul.getStyle().set("font-size", "var(--lumo-font-size-xxl)");
+        add(judul, buat, saring, grid);
         muat();
     }
 

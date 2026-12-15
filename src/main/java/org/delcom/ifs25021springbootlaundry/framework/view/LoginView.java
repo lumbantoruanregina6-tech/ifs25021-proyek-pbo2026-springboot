@@ -21,6 +21,8 @@ import org.delcom.ifs25021springbootlaundry.usecase.AuthUseCase;
 @Route("login")
 public class LoginView extends VerticalLayout implements BeforeEnterObserver {
     public LoginView(AuthUseCase auth) {
+        getElement().setAttribute("role", "main");
+
         TextField username = new TextField("Username");
         PasswordField password = new PasswordField("Password");
         username.getElement().executeJs("this.inputElement.id = 'login-username'");
