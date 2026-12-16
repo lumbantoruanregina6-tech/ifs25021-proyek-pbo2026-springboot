@@ -86,48 +86,60 @@ public class AiView extends VerticalLayout implements BeforeEnterObserver {
 
         var tombol = new Button("Generate AI");
         tombol.addClassName("utama");
-        tombol.addClickListener(e -> {
-            String isiPrompt = prompt.getValue();
-            String pilihan = periode.getValue();
-            if (isiPrompt == null || isiPrompt.isBlank()) {
-                Notification.show("Tulis prompt dulu");
-                return;
-            }
-            if (pilihan == null) {
-                Notification.show("Pilih periode dulu");
-                return;
-            }
-            var data = pesanan.semua(AuthSession.user());
-            UI ui = UI.getCurrent();
-            loading.setVisible(true);
-            tombol.setEnabled(false);
-            terapkan.setEnabled(false);
-            ui.setPollInterval(500);
-            CompletableFuture.supplyAsync(() -> ai.analisis(isiPrompt, pilihan, pilihan.startsWith("30") ? 30 : 7, data))
-                .whenComplete((hasil, galat) -> ui.access(() -> {
-                    loading.setVisible(false);
-                    tombol.setEnabled(true);
-                    ui.setPollInterval(-1);
-                    if (galat != null) {
-                        Throwable sebab = galat.getCause() != null ? galat.getCause() : galat;
-                        Notification.show(sebab.getMessage(), 6000, Notification.Position.MIDDLE);
-                    } else if (hasil.isEmpty()) {
-                        terakhir = List.of();
-                        preview.setItems(terakhir);
-                        Notification.show("Belum ada pesanan pada periode ini");
-                    } else {
-                        terakhir = hasil;
-                        preview.setItems(terakhir);
-                        terapkan.setEnabled(true);
-                    }
-                }));
-        });
+        tombol.addClickListener(e -> generate(prompt, periode, loading, tombol, terapkan, preview, pesanan));
         var panel = new VerticalLayout(
             new Paragraph("Tulis prompt, pilih periode, lalu AI menganalisis data pesanan dan memberi 3 saran."),
             prompt, periode, tombol, loading, subjudul("Preview saran"), preview, terapkan,
             subjudul("Riwayat laporan tersimpan"), riwayat);
         panel.setPadding(false);
         return panel;
+    }
+
+    private void generate(TextArea prompt, ComboBox<String> periode, ProgressBar loading, Button tombol,
+                          Button terapkan, Grid<Saran> preview, PesananUseCase pesanan) {
+        String isiPrompt = prompt.getValue();
+        String pilihan = periode.getValue();
+        if (isiPrompt == null || isiPrompt.isBlank()) {
+            Notification.show("Tulis prompt dulu");
+            return;
+        }
+        if (pilihan == null) {
+            Notification.show("Pilih periode dulu");
+            return;
+        }
+        var data = pesanan.semua(AuthSession.user());
+        UI ui = UI.getCurrent();
+        loading.setVisible(true);
+        tombol.setEnabled(false);
+        terapkan.setEnabled(false);
+        ui.setPollInterval(500);
+        int hari = pilihan.startsWith("30") ? 30 : 7;
+        CompletableFuture.supplyAsync(() -> ai.analisis(isiPrompt, pilihan, hari, data))
+            .whenComplete((hasil, galat) -> ui.access(() -> {
+                loading.setVisible(false);
+                tombol.setEnabled(true);
+                ui.setPollInterval(-1);
+                tampilkanHasil(preview, terapkan, hasil, galat);
+            }));
+    }
+
+    private void tampilkanHasil(Grid<Saran> preview, Button terapkan, List<Saran> hasil, Throwable galat) {
+        if (galat != null) {
+            tampilkanGalat(galat);
+        } else if (hasil.isEmpty()) {
+            terakhir = List.of();
+            preview.setItems(terakhir);
+            Notification.show("Belum ada pesanan pada periode ini");
+        } else {
+            terakhir = hasil;
+            preview.setItems(terakhir);
+            terapkan.setEnabled(true);
+        }
+    }
+
+    private static void tampilkanGalat(Throwable galat) {
+        Throwable sebab = galat.getCause() != null ? galat.getCause() : galat;
+        Notification.show(sebab.getMessage(), 6000, Notification.Position.MIDDLE);
     }
 
     private VerticalLayout buatPanelUser(PesananUseCase pesanan) {
@@ -164,8 +176,7 @@ public class AiView extends VerticalLayout implements BeforeEnterObserver {
                     tombol.setEnabled(true);
                     ui.setPollInterval(-1);
                     if (galat != null) {
-                        Throwable sebab = galat.getCause() != null ? galat.getCause() : galat;
-                        Notification.show(sebab.getMessage(), 6000, Notification.Position.MIDDLE);
+                        tampilkanGalat(galat);
                     } else {
                         jawaban.setValue(teks);
                     }

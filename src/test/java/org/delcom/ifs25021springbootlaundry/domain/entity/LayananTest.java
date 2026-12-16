@@ -30,9 +30,11 @@ class LayananTest {
         assertThrows(ValidationException.class, () -> Layanan.of("KILOAN", 1L, null, 7000));
         assertThrows(ValidationException.class, () -> Layanan.of("KILOAN", 1L, "  ", 7000));
         assertThrows(ValidationException.class, () -> Layanan.of("KILOAN", 1L, "K", 0));
+        assertThrows(ValidationException.class, () -> Layanan.of("KILOAN", 1L, "K", Double.NaN)); // BARU
         assertThrows(ValidationException.class, () -> Layanan.of("LAIN", 1L, "K", 7000));
         Layanan l = Layanan.of("KILOAN", 1L, "K", 7000);
         assertThrows(ValidationException.class, () -> l.hitungHarga(0));
+        assertThrows(ValidationException.class, () -> l.hitungHarga(Double.NaN)); // BARU
     }
 
     @Test

@@ -55,7 +55,8 @@ public class FileStorage implements IFileStorage {
     }
 
     private static String ekstensi(String nama) {
-        int titik = nama == null ? -1 : nama.lastIndexOf('.');
+        if (nama == null) return "";
+        int titik = nama.lastIndexOf('.');
         return titik < 0 ? "" : nama.substring(titik + 1).toLowerCase(Locale.ROOT);
     }
 }

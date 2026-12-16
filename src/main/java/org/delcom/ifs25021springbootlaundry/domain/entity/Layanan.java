@@ -9,7 +9,7 @@ public abstract class Layanan {
 
     protected Layanan(Long id, String nama, double tarif) {
         if (nama == null || nama.isBlank()) throw new ValidationException("Nama wajib diisi");
-        if (!(tarif > 0)) throw new ValidationException("Tarif harus > 0");
+        if (Double.isNaN(tarif) || tarif <= 0) throw new ValidationException("Tarif harus > 0");
         this.id = id;
         this.nama = nama;
         this.tarif = tarif;
@@ -25,7 +25,7 @@ public abstract class Layanan {
     }
 
     public final double hitungHarga(double jumlah) {
-        if (!(jumlah > 0)) throw new ValidationException("Jumlah harus > 0");
+        if (Double.isNaN(jumlah) || jumlah <= 0) throw new ValidationException("Jumlah harus > 0");
         return hitung(jumlah);
     }
 
