@@ -29,6 +29,11 @@ import java.util.concurrent.atomic.AtomicReference;
 public class AiView extends VerticalLayout implements BeforeEnterObserver {
     private static final String PROMPT_AWAL = "Rekomendasi operasional dan peningkatan layanan laundry";
 
+    /** Kumpulan komponen panel admin, supaya method tidak memiliki terlalu banyak parameter. */
+    private record PanelAdmin(TextArea prompt, ComboBox<String> periode, ProgressBar loading,
+                              Button tombol, Button terapkan, Grid<Saran> preview,
+                              AtomicReference<List<Saran>> terakhir) { }
+
     private final AiUseCase ai;
     private final Grid<LaporanAi> riwayat = new Grid<>();
     private final VerticalLayout panelAdmin;
@@ -87,7 +92,8 @@ public class AiView extends VerticalLayout implements BeforeEnterObserver {
 
         var tombol = new Button("Generate AI");
         tombol.addClassName("utama");
-        tombol.addClickListener(e -> generate(prompt, periode, loading, tombol, terapkan, preview, terakhir, pesanan));
+        var komponen = new PanelAdmin(prompt, periode, loading, tombol, terapkan, preview, terakhir);
+        tombol.addClickListener(e -> generate(komponen, pesanan));
         var panel = new VerticalLayout(
             new Paragraph("Tulis prompt, pilih periode, lalu AI menganalisis data pesanan dan memberi 3 saran."),
             prompt, periode, tombol, loading, subjudul("Preview saran"), preview, terapkan,
@@ -96,11 +102,9 @@ public class AiView extends VerticalLayout implements BeforeEnterObserver {
         return panel;
     }
 
-    private void generate(TextArea prompt, ComboBox<String> periode, ProgressBar loading, Button tombol,
-                          Button terapkan, Grid<Saran> preview, AtomicReference<List<Saran>> terakhir,
-                          PesananUseCase pesanan) {
-        String isiPrompt = prompt.getValue();
-        String pilihan = periode.getValue();
+    private void generate(PanelAdmin p, PesananUseCase pesanan) {
+        String isiPrompt = p.prompt().getValue();
+        String pilihan = p.periode().getValue();
         if (isiPrompt == null || isiPrompt.isBlank()) {
             Notification.show("Tulis prompt dulu");
             return;
@@ -111,33 +115,31 @@ public class AiView extends VerticalLayout implements BeforeEnterObserver {
         }
         var data = pesanan.semua(AuthSession.user());
         UI ui = UI.getCurrent();
-        loading.setVisible(true);
-        tombol.setEnabled(false);
-        terapkan.setEnabled(false);
+        p.loading().setVisible(true);
+        p.tombol().setEnabled(false);
+        p.terapkan().setEnabled(false);
         ui.setPollInterval(500);
         int hari = pilihan.startsWith("30") ? 30 : 7;
         CompletableFuture.supplyAsync(() -> ai.analisis(isiPrompt, pilihan, hari, data))
             .whenComplete((hasil, galat) -> ui.access(() -> {
-                loading.setVisible(false);
-                tombol.setEnabled(true);
+                p.loading().setVisible(false);
+                p.tombol().setEnabled(true);
                 ui.setPollInterval(-1);
-                tampilkanHasil(preview, terapkan, terakhir, hasil, galat);
+                tampilkanHasil(p, hasil, galat);
             }));
     }
 
-    private static void tampilkanHasil(Grid<Saran> preview, Button terapkan,
-                                       AtomicReference<List<Saran>> terakhir,
-                                       List<Saran> hasil, Throwable galat) {
+    private static void tampilkanHasil(PanelAdmin p, List<Saran> hasil, Throwable galat) {
         if (galat != null) {
             tampilkanGalat(galat);
         } else if (hasil.isEmpty()) {
-            terakhir.set(List.of());
-            preview.setItems(terakhir.get());
+            p.terakhir().set(List.of());
+            p.preview().setItems(p.terakhir().get());
             Notification.show("Belum ada pesanan pada periode ini");
         } else {
-            terakhir.set(hasil);
-            preview.setItems(terakhir.get());
-            terapkan.setEnabled(true);
+            p.terakhir().set(hasil);
+            p.preview().setItems(p.terakhir().get());
+            p.terapkan().setEnabled(true);
         }
     }
 
