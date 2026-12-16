@@ -22,6 +22,7 @@ import org.delcom.ifs25021springbootlaundry.usecase.AiUseCase;
 import org.delcom.ifs25021springbootlaundry.usecase.PesananUseCase;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicReference;
 
 @com.vaadin.flow.router.PageTitle("AI Assistant - LAVANDER")
 @Route(value = "ai", layout = MainLayout.class)
@@ -32,7 +33,6 @@ public class AiView extends VerticalLayout implements BeforeEnterObserver {
     private final Grid<LaporanAi> riwayat = new Grid<>();
     private final VerticalLayout panelAdmin;
     private final VerticalLayout panelUser;
-    private List<Saran> terakhir = List.of();
 
     public AiView(AiUseCase ai, PesananUseCase pesanan) {
         this.ai = ai;
@@ -53,6 +53,7 @@ public class AiView extends VerticalLayout implements BeforeEnterObserver {
     }
 
     private VerticalLayout buatPanelAdmin(PesananUseCase pesanan) {
+        AtomicReference<List<Saran>> terakhir = new AtomicReference<>(List.of());
         var prompt = new TextArea("Prompt");
         prompt.setValue(PROMPT_AWAL);
         prompt.setWidthFull();
@@ -72,7 +73,7 @@ public class AiView extends VerticalLayout implements BeforeEnterObserver {
         preview.setAllRowsVisible(true);
 
         var terapkan = new Button("Terapkan & Simpan", e -> {
-            ai.simpanSaran(periode.getValue(), terakhir);
+            ai.simpanSaran(periode.getValue(), terakhir.get());
             e.getSource().setEnabled(false);
             Notification.show("Saran diterapkan dan disimpan sebagai laporan");
             muatRiwayat();
@@ -86,7 +87,7 @@ public class AiView extends VerticalLayout implements BeforeEnterObserver {
 
         var tombol = new Button("Generate AI");
         tombol.addClassName("utama");
-        tombol.addClickListener(e -> generate(prompt, periode, loading, tombol, terapkan, preview, pesanan));
+        tombol.addClickListener(e -> generate(prompt, periode, loading, tombol, terapkan, preview, terakhir, pesanan));
         var panel = new VerticalLayout(
             new Paragraph("Tulis prompt, pilih periode, lalu AI menganalisis data pesanan dan memberi 3 saran."),
             prompt, periode, tombol, loading, subjudul("Preview saran"), preview, terapkan,
@@ -96,7 +97,8 @@ public class AiView extends VerticalLayout implements BeforeEnterObserver {
     }
 
     private void generate(TextArea prompt, ComboBox<String> periode, ProgressBar loading, Button tombol,
-                          Button terapkan, Grid<Saran> preview, PesananUseCase pesanan) {
+                          Button terapkan, Grid<Saran> preview, AtomicReference<List<Saran>> terakhir,
+                          PesananUseCase pesanan) {
         String isiPrompt = prompt.getValue();
         String pilihan = periode.getValue();
         if (isiPrompt == null || isiPrompt.isBlank()) {
@@ -119,20 +121,22 @@ public class AiView extends VerticalLayout implements BeforeEnterObserver {
                 loading.setVisible(false);
                 tombol.setEnabled(true);
                 ui.setPollInterval(-1);
-                tampilkanHasil(preview, terapkan, hasil, galat);
+                tampilkanHasil(preview, terapkan, terakhir, hasil, galat);
             }));
     }
 
-    private void tampilkanHasil(Grid<Saran> preview, Button terapkan, List<Saran> hasil, Throwable galat) {
+    private static void tampilkanHasil(Grid<Saran> preview, Button terapkan,
+                                       AtomicReference<List<Saran>> terakhir,
+                                       List<Saran> hasil, Throwable galat) {
         if (galat != null) {
             tampilkanGalat(galat);
         } else if (hasil.isEmpty()) {
-            terakhir = List.of();
-            preview.setItems(terakhir);
+            terakhir.set(List.of());
+            preview.setItems(terakhir.get());
             Notification.show("Belum ada pesanan pada periode ini");
         } else {
-            terakhir = hasil;
-            preview.setItems(terakhir);
+            terakhir.set(hasil);
+            preview.setItems(terakhir.get());
             terapkan.setEnabled(true);
         }
     }
