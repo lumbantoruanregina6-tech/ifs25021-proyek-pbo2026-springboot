@@ -38,6 +38,7 @@ public class PesananView extends VerticalLayout implements BeforeEnterObserver {
         this.pesanan = pesanan;
         this.layanan = layanan;
         this.auth = auth;
+        getElement().setAttribute("role", "main");
         status.setItemLabelGenerator(Status::label);
         status.setClearButtonVisible(true);
         tanggal.setClearButtonVisible(true);
